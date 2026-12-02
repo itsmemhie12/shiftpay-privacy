@@ -25,7 +25,7 @@
 <p class="meta">App: ShiftPay (Android) · Developer: MichaelAppDev · Effective date: December 2, 2026<br>Contact: <a href="mailto:manuelmichael17@gmail.com">manuelmichael17@gmail.com</a><br><a href="#delete-data"><strong>Request data deletion →</strong></a></p>
 
 <div class="box">
-<p><strong>In short:</strong> ShiftPay is an offline-first work-hours and pay-estimate app. Your shifts, pay settings, notes and photos are stored on your phone. We do not run a server, there is no account, and the app has no ads, analytics or crash reporting. If you buy ShiftPay Premium, Google Play processes the payment and RevenueCat checks the subscription; they receive purchase information and an anonymous app ID, never your work records.</p>
+<p><strong>In short:</strong> ShiftPay is an offline-first work-hours and pay-estimate app. Your shifts, pay settings, notes and photos are stored on your phone. We do not run a server, there is no account, and the app has no analytics or crash reporting of its own. ShiftPay Basic is free and shows one small banner ad provided by <strong>Google AdMob</strong>; ShiftPay Premium has no ads. Google Play processes Premium payments and RevenueCat checks whether Premium is active. Advertising and subscription providers receive technical and device information described below, <strong>never your work records</strong>.</p>
 </div>
 
 <h2>1. Information stored on your phone</h2>
@@ -40,20 +40,35 @@
 </ul>
 <p>Pay figures are <strong>estimates</strong> calculated on your phone. ShiftPay does not calculate taxes and does not decide what you are legally owed.</p>
 
-<h2>2. Information processed by billing providers (Premium only)</h2>
-<p>Basic features work without any connection. If you subscribe to ShiftPay Premium:</p>
+<h2>2. Information processed by subscription providers</h2>
+<p>All Basic features work without a connection. When the phone is online, ShiftPay asks RevenueCat whether Premium is active. This check runs for every installation, including Basic, because ShiftPay shows the Basic banner only after it has confirmed that Premium is not active. If you are offline or the check fails, ShiftPay shows no ad.</p>
 <ul>
   <li><strong>Google Play</strong> processes the purchase, payment, renewal and cancellation under your Google account. We never see your card or payment details. See <a href="https://policies.google.com/privacy">Google's Privacy Policy</a>.</li>
-  <li><strong>RevenueCat</strong> (RevenueCat, Inc., United States) verifies your Google Play purchase so the app knows whether Premium is active. The RevenueCat software in the app sends RevenueCat: an <strong>anonymous app user ID</strong> created for this installation (not your name, email or Google account), your <strong>purchase history</strong> for ShiftPay (product, Google Play purchase token, purchase, renewal and expiry dates), and basic <strong>technical information</strong> (device type, Android version, app version, locale and currency). RevenueCat uses this to provide the subscription service and subscription statistics (for example, how many people subscribe). It does not collect your location, advertising ID, contacts or files. RevenueCat stores this information on servers in the United States. See <a href="https://www.revenuecat.com/privacy">RevenueCat's Privacy Policy</a>.</li>
-  <li>The app connects to the internet <strong>only</strong> for these subscription checks. Your shifts, hours, pay, rates, deductions, pay rules, notes and photos are <strong>never</strong> sent to Google Play, RevenueCat or us.</li>
+  <li><strong>RevenueCat</strong> (RevenueCat, Inc., United States) verifies your Google Play purchase so the app knows whether Premium is active. The RevenueCat software in the app sends RevenueCat: an <strong>anonymous app user ID</strong> created for this installation (not your name, email or Google account), your <strong>purchase history</strong> for ShiftPay if you have one (product, Google Play purchase token, purchase, renewal and expiry dates), and basic <strong>technical information</strong> (device type, Android version, app version, locale and currency). RevenueCat uses this to provide the subscription service and subscription statistics (for example, how many people subscribe). It does not collect your location, advertising ID, contacts or files. RevenueCat stores this information on servers in the United States. See <a href="https://www.revenuecat.com/privacy">RevenueCat's Privacy Policy</a>.</li>
+  <li>The app connects to the internet <strong>only</strong> for these subscription checks and, in Basic, for the banner ad (section 2A). Your shifts, hours, pay, rates, deductions, pay rules, notes and photos are <strong>never</strong> sent to Google Play, RevenueCat, Google AdMob or us.</li>
 </ul>
 <table>
   <tr><th>Data</th><th>Where it goes</th><th>Why</th></tr>
   <tr><td>Work records, pay settings, notes, photos</td><td>Stays on your phone</td><td>App features</td></tr>
-  <tr><td>Purchase history, anonymous app user ID, device type, Android and app version, locale</td><td>Google Play and RevenueCat (Premium only)</td><td>Provide and verify the Premium subscription; subscription statistics</td></tr>
+  <tr><td>Anonymous app user ID, device type, Android and app version, locale; purchase history if you buy Premium</td><td>RevenueCat and Google Play</td><td>Provide and verify the Premium subscription; subscription statistics</td></tr>
+  <tr><td>IP address (approximate location), app and ad interactions, diagnostics, app set ID and other device information</td><td>Google AdMob (Basic only)</td><td>Show and measure ads, analytics, fraud prevention (section 2A)</td></tr>
   <tr><td>Payment details</td><td>Google Play only</td><td>Payment</td></tr>
 </table>
-<p>We do not sell your data, do not use it for advertising and do not share it with anyone else. Data sent to Google Play and RevenueCat is encrypted in transit (HTTPS).</p>
+<p>We do not sell your data for money. Apart from Google Play, RevenueCat and, in Basic, Google AdMob and the advertising partners Google may work with as described in section 2A, we do not share it. Data sent to these providers is encrypted in transit (HTTPS/TLS).</p>
+
+<h2 id="ads">2A. Advertising (ShiftPay Basic only)</h2>
+<ul>
+  <li><strong>Where:</strong> Basic shows one Google AdMob banner at the bottom of Home, Calendar and Insights. ShiftPay Premium and Google Play review access show <strong>no ads</strong>. When ShiftPay starts as Premium, it does not start the ad software. If you upgrade from Basic while the app is open, the banner is removed and ShiftPay requests no more ads, but the ad software that already started stays loaded until ShiftPay is closed and reopened.</li>
+  <li><strong>Before the first banner:</strong> each time ShiftPay is opened and a banner is first due, ShiftPay asks Google's consent service (User Messaging Platform) for any privacy message that applies to you, and then starts the Google Mobile Ads software. These steps contact Google and send it information such as your IP address and device and app details, even if no banner is shown afterwards. Opening Settings › ShiftPay Premium in Basic can also ask the consent service for an update.</li>
+  <li><strong>Non-personalised ads:</strong> ShiftPay asks Google for non-personalised ads only and does not use the Android advertising ID (the permission is removed from the app). This limits how Google may use data for ad targeting, but it does <strong>not</strong> mean no personal data is processed: Google still processes information to deliver, limit the frequency of, measure and protect ads.</li>
+  <li><strong>What the Google Mobile Ads software collects</strong> when it starts, requests a banner or shows an ad, according to Google's disclosure for its SDK: your <strong>IP address</strong>, from which an <strong>approximate location</strong> may be estimated; <strong>app and ad interactions</strong> (for example app launches, ad views and taps); <strong>diagnostics</strong> (for example crash logs, app launch time and performance); and <strong>device identifiers</strong>, including the <strong>app set ID</strong>, plus device information such as model, Android version and language. Not using the advertising ID does not mean that no device identifiers are collected. Google uses this for advertising, analytics and fraud prevention.</li>
+  <li><strong>App set ID:</strong> an Android identifier shared by apps from the same developer on your phone. Android resets it after about 13 months without use, when all of that developer's apps are removed, or after a factory reset. A reset does not delete data Google already received.</li>
+  <li><strong>Who receives it:</strong> Google receives the ad request. Google may make the ad space available to advertisers and ad buyers that take part in its ad auctions, and may pass them limited information about the request, subject to your privacy choices and restricted data processing. Google publishes the list of ad technology partners it may work with; being on that list does not mean a partner received data from you. ShiftPay uses no other ad networks and no mediation.</li>
+  <li><strong>Your US privacy choices:</strong> where US state privacy laws give you the right to opt out of the "sale" or "sharing" of personal information or targeted advertising, ShiftPay shows Google's privacy message, and you can change your choice at any time in <strong>Settings › ShiftPay Premium › Ad privacy choices</strong>. Google's consent software stores your choice on your phone as a standard privacy signal (the IAB Global Privacy Platform format), and the Google Mobile Ads software reads that signal with each ad request. If you opt out, Google says it applies <strong>restricted data processing</strong>, which limits how it uses the data (for example to serving non-personalised ads, measuring them and preventing fraud). This processing happens on Google's systems; ShiftPay passes your choice on but cannot see or verify how Google applies it. You still see a banner in Basic; subscribing to Premium removes ads entirely.</li>
+  <li><strong>Outside the United States:</strong> ShiftPay is offered on Google Play in the United States only and is intended for use there.</li>
+  <li><strong>Never sent to AdMob:</strong> your shifts, hours, pay, rates, deductions, pay rules, notes, photos and any other work records. ShiftPay adds no keywords, content links or other information from your records to ad requests.</li>
+  <li>Google processes advertising data under its own policies: <a href="https://policies.google.com/technologies/partner-sites">How Google uses information from sites or apps that use its services</a> and <a href="https://policies.google.com/privacy">Google's Privacy Policy</a>. You can also manage ad settings in your Google account and in Android Settings › Privacy › Ads.</li>
+</ul>
 
 <h2>3. Backup and restoration</h2>
 <ul>
@@ -75,15 +90,15 @@
   <li><strong>Backup and CSV files</strong> you saved to a folder or cloud drive are your own files. Delete them where you saved them; ShiftPay cannot reach them.</li>
 </ul>
 
-<h3>B. Subscription data held by RevenueCat (Premium only)</h3>
+<h3>B. Subscription-related data held by RevenueCat (Basic and Premium)</h3>
 <p>RevenueCat holds an anonymous app user ID for each ShiftPay installation that checks for Premium, with technical details and, if you bought Premium, your ShiftPay purchase history. To have it deleted, email <a href="mailto:manuelmichael17@gmail.com?subject=ShiftPay%20data%20deletion%20request"><strong>manuelmichael17@gmail.com</strong></a> with the subject <em>ShiftPay data deletion request</em> and include <strong>one</strong> of these:</p>
 <ul>
   <li>your <strong>Subscription support ID</strong> (works whether or not you bought Premium): in ShiftPay open <strong>Settings › ShiftPay Premium › Subscription support ID</strong> and tap <em>Copy or share support ID</em>. It starts with <strong>$RCAnonymousID:</strong> and contains no personal details. Copy it <strong>before</strong> you uninstall or clear ShiftPay's storage, because a new ID is created after that; or</li>
   <li>your <strong>Google Play order number</strong> for ShiftPay Premium (it starts with <strong>GPA.</strong> and is in your Google Play receipt email or at play.google.com › Payments &amp; subscriptions › Budget &amp; history), with the approximate purchase date.</li>
 </ul>
 <p><strong>Never send</strong> your password, Google account password, card number or any other payment details. We will never ask for them. We use the ID or order number only to find the matching RevenueCat record. If nothing matches, we will tell you and delete nothing.</p>
-<p><strong>What happens:</strong> we look up the order number in RevenueCat and permanently delete that customer record, including its purchase history, anonymous app user ID and technical details. We reply to confirm within <strong>30 days</strong> of your email. Deletion at RevenueCat is processed by RevenueCat and may take a short additional time to complete in their systems.</p>
-<p><strong>If you already uninstalled ShiftPay and never bought Premium:</strong> the old record holds only an anonymous ID and technical information, with no purchase, name, email or Google account, so neither we nor anyone else can link it to you or locate it.</p>
+<p><strong>What happens:</strong> we search RevenueCat for the support ID or the order number you sent, and permanently delete the matching customer record, including its purchase history, anonymous app user ID and technical details. We reply to confirm within <strong>30 days</strong> of your email. Deletion at RevenueCat is processed by RevenueCat and may take a short additional time to complete in their systems.</p>
+<p><strong>If you no longer have the support ID or an order number</strong> (for example, you uninstalled ShiftPay and never bought Premium): the old record holds an anonymous ID and technical information, without your name, email or Google account. Without the support ID or an order number we may be unable to find that record, and we will tell you if we cannot.</p>
 
 <h3>C. What is deleted and what may be kept</h3>
 <table>
@@ -92,6 +107,7 @@
   <tr><td>RevenueCat customer record (anonymous app user ID, ShiftPay purchase history, technical details)</td><td>Permanently deleted by us at RevenueCat (section B).</td></tr>
   <tr><td>Anonymous, aggregated subscription statistics (for example total number of subscribers)</td><td>May be kept by RevenueCat; they cannot identify you.</td></tr>
   <tr><td>Google Play order and payment records</td><td>Kept by Google under your Google account, as required for tax, accounting, fraud prevention and legal reasons, for the periods set out in <a href="https://policies.google.com/privacy">Google's Privacy Policy</a>. We cannot delete these; contact Google.</td></tr>
+  <tr><td>Advertising data received by Google AdMob (Basic)</td><td>Held by Google, not by us; we cannot see, retrieve or delete it. Google keeps it for the periods in <a href="https://policies.google.com/privacy">Google's Privacy Policy</a>. Uninstalling ShiftPay stops further collection; you can manage ad data in your Google account and Android ad settings.</td></tr>
   <tr><td>Your deletion request email</td><td>Kept by us for up to <strong>12 months</strong> as a record that we handled your request, then deleted.</td></tr>
 </table>
 
@@ -100,7 +116,8 @@
 
 <h2>5. Permissions</h2>
 <ul>
-  <li><strong>Internet and network state</strong>: only for Premium subscription checks with Google Play and RevenueCat.</li>
+  <li><strong>Internet and network state</strong>: subscription checks with Google Play and RevenueCat and, in Basic, loading the banner ad and Google's ad privacy choices.</li>
+  <li><strong>Wake lock and foreground service</strong>: added by Google's advertising and Android work-scheduling libraries so they can finish short background tasks. ShiftPay does not use them itself.</li>
   <li><strong>Google Play Billing</strong>: to buy and manage a subscription.</li>
   <li><strong>Notifications</strong>: running-shift timer, work reminders and hours alerts. You can refuse; time tracking still works.</li>
   <li><strong>Run at startup</strong>: to reschedule your reminders after a restart.</li>
