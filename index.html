@@ -22,7 +22,7 @@
 <main>
 <nav aria-label="ShiftPay legal pages"><a href="./" aria-current="page">Privacy Policy</a><a href="terms.html">Terms of Service</a><a href="#delete-data">Request data deletion</a></nav>
 <h1>ShiftPay Privacy Policy</h1>
-<p class="meta">App: ShiftPay (Android) · Developer: MichaelAppDev · Effective date: December 2, 2026<br>Contact: <a href="mailto:manuelmichael17@gmail.com">manuelmichael17@gmail.com</a><br><a href="#delete-data"><strong>Request data deletion →</strong></a></p>
+<p class="meta">App: ShiftPay (Android) · Developer: MichaelAppDev · Effective date: December 10, 2026<br>Contact: <a href="mailto:manuelmichael17@gmail.com">manuelmichael17@gmail.com</a><br><a href="#delete-data"><strong>Request data deletion →</strong></a></p>
 
 <div class="box">
 <p><strong>In short:</strong> ShiftPay is an offline-first work-hours and pay-estimate app. Your shifts, pay settings, notes and photos are stored on your phone. We do not run a server, there is no account, and the app has no analytics or crash reporting of its own. ShiftPay Basic is free and shows one small banner ad provided by <strong>Google AdMob</strong>; ShiftPay Premium has no ads. Google Play processes Premium payments and RevenueCat checks whether Premium is active. Advertising and subscription providers receive technical and device information described below, <strong>never your work records</strong>.</p>
@@ -34,9 +34,11 @@
   <li><strong>Profile and pay settings:</strong> occupation, state or region and city you choose, optional display name, hourly rates and rate history, pay frequency and pay-period start.</li>
   <li><strong>Jobs and shifts:</strong> job names, colours, rates, shift start and end times, time zone, breaks, days off, holiday markers, and the history of every correction you make.</li>
   <li><strong>Deductions you enter</strong> and <strong>work reminders</strong> you set.</li>
+  <li><strong>Alarm sounds you import</strong> (up to 5 audio files): ShiftPay keeps its own copy in its private storage to play as your reminder alarm. Your original file is not changed. Imported sounds are not included in Android's automatic Google backup.</li>
+  <li><strong>Alarm history</strong>: the last 50 alarm events (for example when an alarm rang, was snoozed or stopped), kept on your phone only. It contains no sound file names or job names.</li>
   <li><strong>Premium pay rules</strong> (Premium only): overtime, night, weekend and holiday rules you configure, their history, and per-shift overrides.</li>
   <li><strong>Journal notes</strong> (Premium only): text notes you attach to a shift or a day.</li>
-  <li><strong>Photo attachments</strong> (Premium only): photos you choose from your gallery are copied into ShiftPay's private storage. They are copied unchanged, so any information embedded in the photo by your camera (for example the date or location) stays inside the copy. ShiftPay does not read or use it.</li>
+  <li><strong>Photo attachments</strong> (Premium only): photos you choose from your gallery, or take with your camera inside ShiftPay, are saved into ShiftPay's private storage. They are copied unchanged, so any information embedded in the photo by your camera (for example the date or location) stays inside the copy. ShiftPay does not read or use it.</li>
 </ul>
 <p>Pay figures are <strong>estimates</strong> calculated on your phone. ShiftPay does not calculate taxes and does not decide what you are legally owed.</p>
 
@@ -117,13 +119,15 @@
 <h2>5. Permissions</h2>
 <ul>
   <li><strong>Internet and network state</strong>: subscription checks with Google Play and RevenueCat and, in Basic, loading the banner ad and Google's ad privacy choices.</li>
-  <li><strong>Wake lock and foreground service</strong>: added by Google's advertising and Android work-scheduling libraries so they can finish short background tasks. ShiftPay does not use them itself.</li>
+  <li><strong>Wake lock and foreground service</strong>: added by Google's advertising and Android work-scheduling libraries so they can finish short background tasks. ShiftPay itself uses a foreground service only while a work alarm you set is ringing (at most 5 minutes).</li>
   <li><strong>Google Play Billing</strong>: to buy and manage a subscription.</li>
   <li><strong>Notifications</strong>: running-shift timer, work reminders and hours alerts. You can refuse; time tracking still works.</li>
+  <li><strong>Alarms &amp; reminders</strong> and <strong>full-screen alarms</strong>: so your work reminders ring on time and show over the lock screen. You can refuse; reminders then arrive as ordinary notifications and Android may delay them.</li>
+  <li><strong>Camera</strong> (Premium journal only): asked only when you choose to take a photo. Photos stay on your phone.</li>
   <li><strong>Run at startup</strong>: to reschedule your reminders after a restart.</li>
   <li><strong>Vibration</strong>, and an Android-internal permission that keeps the app's components private.</li>
 </ul>
-<p>ShiftPay does not request location, camera, contacts, microphone or storage permissions. Photos are chosen through Android's photo picker, and files are saved and opened through Android's file picker.</p>
+<p>ShiftPay does not request location, contacts, microphone or storage permissions. Photos are chosen through Android's photo picker, and files are saved and opened through Android's file picker.</p>
 
 <h2>6. Children</h2>
 <p>ShiftPay is intended for working adults (18+) and is not directed at children.</p>
